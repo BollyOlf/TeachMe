@@ -1,0 +1,24 @@
+:root {
+  --c-sky: #1a73c8;
+  --c-sky-tint: #dceefc;
+  --c-green: #0e6b45;
+  --c-green-tint: #e3f6ec;
+  --c-violet: #6d4ae0;
+  --c-violet-tint: #ece7fd;
+  --c-bg: #f5f8fc;
+  --c-ink: #14213d;
+  --c-muted: #5a6b85;
+  --c-border: #dde5f0;
+  --c-bar: #a9d6f7;
+
+  --ion-font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --ion-background-color: var(--c-bg);
+  --ion-text-color: var(--c-ink);
+
+  --ion-color-primary: #1a73c8;
+  --ion-color-primary-rgb: 26, 115, 200;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #1764b0;
+  --ion-color-primary-tint: #3180ce;
+}

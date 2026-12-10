@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Cap Lycée</string>
+    <string name="title_activity_main">Cap Lycée</string>
+    <string name="package_name">com.caplycee.app</string>
+    <string name="custom_url_scheme">com.caplycee.app</string>
+</resources>
