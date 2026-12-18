@@ -1,5 +1,6 @@
 import { IonicVue } from '@ionic/vue';
 import { createApp } from 'vue';
+
 import App from './App.vue';
 import router from './router';
 import { initDb } from './services/db';
