@@ -449,7 +449,7 @@ cat > src/views/BienvenuePage.vue <<'EOF'
 
         <div class="intro">
           <AppLogo :size="72" />
-          <h1>Bienvenue sur Cap Lycée</h1>
+          <h1>Bienvenue sur Ianaro</h1>
           <p class="lead">Révise tes cours, retrouve tes astuces et pratique à ton rythme.</p>
         </div>
 
