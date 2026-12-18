@@ -84,6 +84,8 @@ const progress = ref(0);
 const done = ref(false);
 const showTutorial = ref(false);
 let scrollEl: HTMLElement | null = null;
+let sessionStartedAt = 0;
+let sessionLogged = false;
 
 const groups = computed<Group[]>(() => {
   const out: Group[] = [];
@@ -98,6 +100,8 @@ const groups = computed<Group[]>(() => {
 });
 
 onIonViewWillEnter(async () => {
+  sessionStartedAt = Date.now();
+  sessionLogged = false;
   lesson.value = await lessonById(String(route.params.id));
   loaded.value = true;
   if (!lesson.value) return;
@@ -106,9 +110,10 @@ onIonViewWillEnter(async () => {
   scrollEl = (await content.value?.$el.getScrollElement()) ?? null;
 });
 
-onIonViewWillLeave(() => {
+onIonViewWillLeave(async () => {
   showTutorial.value = false;
-  void save();
+  await save();
+  await flushStudySession();
 });
 
 function onScroll(ev: CustomEvent) {
@@ -125,10 +130,17 @@ async function save() {
 async function finish() {
   if (!lesson.value) return;
   await saveProgress(lesson.value.id, 100, true);
-  await logStudy(lesson.value.duration_min);
+  await flushStudySession();
   done.value = true;
   progress.value = 100;
-  void toast(`+${lesson.value.duration_min} min d’étude ajoutées`);
+  void toast('Temps d’étude enregistré');
+}
+
+async function flushStudySession() {
+  if (sessionLogged || !sessionStartedAt) return;
+  sessionLogged = true;
+  const minutes = Math.floor((Date.now() - sessionStartedAt) / 60000);
+  if (minutes > 0) await logStudy(minutes);
 }
 
 async function toQuiz() {

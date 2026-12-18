@@ -125,7 +125,12 @@ export async function lessonsBySubject(subjectId: string): Promise<LessonItem[]>
 
 export async function lessonById(id: string): Promise<LessonFull | null> {
   const r = (await all(`SELECT ${LESSON_COLS}, l.content ${LESSON_FROM} WHERE l.id = ?;`, [id]))[0];
-  return r ? { ...mapLesson(r), content: JSON.parse(r.content || '[]') } : null;
+  if (!r) return null;
+  try {
+    return { ...mapLesson(r), content: JSON.parse(r.content || '[]') };
+  } catch {
+    return { ...mapLesson(r), content: [] };
+  }
 }
 
 /** Leçon à reprendre : la dernière commencée, sinon la première non terminée. */
@@ -152,9 +157,11 @@ export async function saveProgress(lessonId: string, progress: number, done = fa
 // --- Suivi d'étude ------------------------------------------------------------
 
 export async function logStudy(minutes: number): Promise<void> {
+  const safeMinutes = Math.max(0, Math.min(24 * 60, Math.floor(minutes)));
+  if (safeMinutes === 0) return;
   await run(
     'INSERT INTO study_log (day, minutes) VALUES (?, ?) ON CONFLICT(day) DO UPDATE SET minutes = minutes + excluded.minutes;',
-    [dayKey(), minutes],
+    [dayKey(), safeMinutes],
   );
 }
 
@@ -223,12 +230,19 @@ export async function quizById(id: string): Promise<QuizFull | null> {
     'SELECT id, prompt, options, answer_index, explanation FROM questions WHERE quiz_id = ? ORDER BY position;',
     [id],
   );
-  return { ...q, questions: rows.map((r): Question => ({ ...r, options: JSON.parse(r.options) as string[] })) };
+  return {
+    ...q,
+    questions: rows.map((r): Question => {
+      let options: string[] = [];
+      try { options = JSON.parse(r.options) as string[]; } catch { /* malformed content stays empty */ }
+      return { ...r, options };
+    }),
+  };
 }
 
-export async function saveQuizResult(quizId: string, score: number, total: number): Promise<void> {
+export async function saveQuizResult(quizId: string, score: number, total: number, studyMinutes = 0): Promise<void> {
   await run('INSERT INTO quiz_results (quiz_id, score, total, taken_at) VALUES (?, ?, ?, ?);', [quizId, score, total, Date.now()]);
-  await logStudy(5);
+  if (studyMinutes > 0) await logStudy(studyMinutes);
 }
 
 export async function listTips(): Promise<Tip[]> {

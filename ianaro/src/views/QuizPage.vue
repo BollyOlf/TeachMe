@@ -4,7 +4,7 @@
       <div class="page">
         <TopBar :title="quiz ? quiz.subject_name + ' · ' + quiz.title : ''" fallback="/tabs/pratique" />
 
-        <template v-if="quiz && !finished">
+        <template v-if="quiz && total > 0 && !finished">
           <div class="progress-row">
             <div class="track"><div class="fill" :style="{ width: (index / total) * 100 + '%' }"></div></div>
             <span class="pct">{{ index + 1 }} / {{ total }}</span>
@@ -43,7 +43,7 @@
           </div>
         </section>
 
-        <p v-else-if="loaded" class="empty">Quiz introuvable.</p>
+        <p v-else-if="loaded" class="empty">{{ quiz ? 'Ce quiz ne contient aucune question.' : 'Quiz introuvable.' }}</p>
       </div>
     </ion-content>
   </ion-page>
@@ -52,11 +52,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
-import { IonPage, IonContent, onIonViewWillEnter, useIonRouter } from '@ionic/vue';
+import { IonPage, IonContent, onIonViewWillEnter, onIonViewWillLeave, useIonRouter } from '@ionic/vue';
 import AppIcon from '@/components/AppIcon.vue';
 import TopBar from '@/components/TopBar.vue';
 import type { QuizFull } from '@/data/types';
-import { quizById, saveQuizResult } from '@/services/repo';
+import { logStudy, quizById, saveQuizResult } from '@/services/repo';
 
 const route = useRoute();
 const router = useIonRouter();
@@ -67,6 +67,8 @@ const selected = ref<number | null>(null);
 const validated = ref(false);
 const score = ref(0);
 const finished = ref(false);
+let sessionStartedAt = 0;
+let sessionLogged = false;
 
 const total = computed(() => quiz.value?.questions.length ?? 0);
 const current = computed(() => quiz.value!.questions[index.value]);
@@ -75,12 +77,24 @@ const message = computed(() => {
   return r === 1 ? 'Parfait, 100 % de réussite !' : r >= 0.6 ? 'Bien joué, continue comme ça !' : 'Courage, relis la leçon et réessaie.';
 });
 
-function reset() { index.value = 0; selected.value = null; validated.value = false; score.value = 0; finished.value = false; }
+function reset() {
+  index.value = 0;
+  selected.value = null;
+  validated.value = false;
+  score.value = 0;
+  finished.value = false;
+  sessionStartedAt = Date.now();
+  sessionLogged = false;
+}
 
 onIonViewWillEnter(async () => {
   quiz.value = await quizById(String(route.params.id));
   loaded.value = true;
   reset();
+});
+
+onIonViewWillLeave(async () => {
+  await flushStudySession();
 });
 
 function validate() {
@@ -97,7 +111,18 @@ async function next() {
     return;
   }
   finished.value = true;
-  if (quiz.value) await saveQuizResult(quiz.value.id, score.value, total.value);
+  if (quiz.value && !sessionLogged) {
+    const minutes = Math.floor((Date.now() - sessionStartedAt) / 60000);
+    sessionLogged = true;
+    await saveQuizResult(quiz.value.id, score.value, total.value, minutes);
+  }
+}
+
+async function flushStudySession() {
+  if (sessionLogged || !sessionStartedAt) return;
+  sessionLogged = true;
+  const minutes = Math.floor((Date.now() - sessionStartedAt) / 60000);
+  if (minutes > 0) await logStudy(minutes);
 }
 
 const restart = reset;
