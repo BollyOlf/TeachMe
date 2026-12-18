@@ -4,7 +4,7 @@
       <ion-router-outlet />
       <ion-tab-bar slot="bottom">
         <ion-tab-button v-for="t in TABS" :key="t.tab" :tab="t.tab" :href="t.href">
-          <Icon :name="t.icon" />
+          <AppIcon :name="t.icon" />
           <ion-label>{{ t.label }}</ion-label>
         </ion-tab-button>
       </ion-tab-bar>
@@ -14,7 +14,7 @@
 
 <script setup lang="ts">
 import { IonTabs, IonTabBar, IonTabButton, IonLabel, IonRouterOutlet, IonPage } from '@ionic/vue';
-import Icon from '@/components/Icon.vue';
+import AppIcon from '@/components/AppIcon.vue';
 
 const TABS = [
   { tab: 'home', href: '/tabs/home', icon: 'home', label: 'Accueil' },

@@ -15,12 +15,12 @@
           </header>
 
           <button class="video-trigger" type="button" @click="showTutorial = true">
-            <span class="video-trigger-icon"><Icon name="practice" :size="18" /></span>
+            <span class="video-trigger-icon"><AppIcon name="practice" :size="18" /></span>
             <span>
               <strong>Voir le tutoriel vidéo</strong>
               <small>Optionnel · pour compléter la leçon</small>
             </span>
-            <Icon name="chevron" :size="18" />
+            <AppIcon name="chevron" :size="18" />
           </button>
 
           <div v-if="showTutorial" class="video-modal" role="dialog" aria-modal="true" aria-label="Tutoriel vidéo">
@@ -29,7 +29,7 @@
               <div class="video-dialog-head">
                 <h2>Tutoriel vidéo</h2>
                 <button type="button" aria-label="Fermer la vidéo" @click="showTutorial = false">
-                  <Icon name="x" :size="20" />
+                  <AppIcon name="x" :size="20" />
                 </button>
               </div>
               <VideoTutorial
@@ -43,7 +43,7 @@
             <template v-for="(g, i) in groups" :key="i">
               <h2 v-if="g.k === 'h'" class="sec h">{{ g.text }}</h2>
               <p v-else-if="g.k === 'p'">{{ g.text }}</p>
-              <aside v-else-if="g.k === 'tip'" class="callout"><Icon name="idea" :size="18" /><span>{{ g.text }}</span></aside>
+              <aside v-else-if="g.k === 'tip'" class="callout"><AppIcon name="idea" :size="18" /><span>{{ g.text }}</span></aside>
               <ul v-else-if="g.k === 'ul'"><li v-for="(it, j) in g.items" :key="j">{{ it }}</li></ul>
             </template>
           </article>
@@ -51,7 +51,7 @@
           <div class="actions">
             <button v-if="!done" class="cta" @click="finish">Marquer comme terminée</button>
             <template v-else>
-              <p class="done-msg"><Icon name="circle-check" :size="20" /> Leçon terminée, bravo !</p>
+              <p class="done-msg"><AppIcon name="circle-check" :size="20" /> Leçon terminée, bravo !</p>
               <button class="cta" @click="toQuiz">Faire le quiz de la matière</button>
             </template>
           </div>
@@ -66,7 +66,7 @@
 import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { IonPage, IonContent, onIonViewWillEnter, onIonViewWillLeave, useIonRouter } from '@ionic/vue';
-import Icon from '@/components/Icon.vue';
+import AppIcon from '@/components/AppIcon.vue';
 import TopBar from '@/components/TopBar.vue';
 import VideoTutorial from '@/components/VideoTutorial.vue';
 import type { LessonFull } from '@/data/types';

@@ -4,6 +4,7 @@ import {
   SQLiteConnection,
   type SQLiteDBConnection,
 } from '@capacitor-community/sqlite';
+
 import { LESSONS, QUIZZES, SEED_VERSION, SERIES, SERIE_SUBJECTS, SUBJECTS, TIPS } from '@/data/seed';
 
 // Nouveau nom = base neuve (l'ancienne base de test n'est plus utilisée)

@@ -19,9 +19,9 @@
               role="radio" :aria-checked="selected === i" :disabled="validated" @click="selected = i"
             >
               <span class="opt-text"><span class="opt-title o">{{ o }}</span></span>
-              <span v-if="validated && i === current.answer_index" class="mark ok"><Icon name="check" :size="16" /></span>
-              <span v-else-if="validated && selected === i" class="mark ko"><Icon name="x" :size="16" /></span>
-              <span v-else class="radio" :class="{ on: selected === i }"><Icon v-if="selected === i" name="check" :size="16" /></span>
+              <span v-if="validated && i === current.answer_index" class="mark ok"><AppIcon name="check" :size="16" /></span>
+              <span v-else-if="validated && selected === i" class="mark ko"><AppIcon name="x" :size="16" /></span>
+              <span v-else class="radio" :class="{ on: selected === i }"><AppIcon v-if="selected === i" name="check" :size="16" /></span>
             </button>
           </div>
 
@@ -38,7 +38,7 @@
           <h1 class="title">{{ message }}</h1>
           <p class="lead">Ton résultat est enregistré. +5 min d’étude ajoutées.</p>
           <div class="actions">
-            <button class="cta" @click="restart"><Icon name="refresh" :size="18" /> Rejouer</button>
+            <button class="cta" @click="restart"><AppIcon name="refresh" :size="18" /> Rejouer</button>
             <button class="cta ghost" @click="leave">Retour</button>
           </div>
         </section>
@@ -53,7 +53,7 @@
 import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { IonPage, IonContent, onIonViewWillEnter, useIonRouter } from '@ionic/vue';
-import Icon from '@/components/Icon.vue';
+import AppIcon from '@/components/AppIcon.vue';
 import TopBar from '@/components/TopBar.vue';
 import type { QuizFull } from '@/data/types';
 import { quizById, saveQuizResult } from '@/services/repo';

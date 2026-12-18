@@ -1,7 +1,9 @@
+import { IonicVue } from '@ionic/vue';
 import { createApp } from 'vue';
 import App from './App.vue';
 import router from './router';
-import { IonicVue } from '@ionic/vue';
+import { initDb } from './services/db';
+import { syncContent } from './services/sync';
 
 import '@ionic/vue/css/core.css';
 import '@ionic/vue/css/normalize.css';
@@ -11,9 +13,6 @@ import '@ionic/vue/css/typography.css';
 import '@fontsource-variable/plus-jakarta-sans';
 import './theme/variables.css';
 import './theme/app.css';
-
-import { initDb } from './services/db';
-import { syncContent } from './services/sync';
 
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   return Promise.race([

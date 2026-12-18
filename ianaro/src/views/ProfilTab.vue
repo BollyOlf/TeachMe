@@ -6,7 +6,7 @@
           <button class="avatar-btn" type="button" aria-label="Changer la photo de profil" @click="pickPhoto">
             <img v-if="photo" :src="photo" alt="Photo de profil" class="avatar-img" />
             <span v-else class="avatar-fallback">{{ initial }}</span>
-            <span class="avatar-cam"><Icon name="camera" :size="15" /></span>
+            <span class="avatar-cam"><AppIcon name="camera" :size="15" /></span>
           </button>
           <input ref="fileInput" class="file-input" type="file" accept="image/*" @change="onPhotoChange" />
 
@@ -19,12 +19,12 @@
 
         <section class="stats">
           <div class="stat">
-            <span class="stat-icon sky"><Icon name="circle-check" :size="18" /></span>
+            <span class="stat-icon sky"><AppIcon name="circle-check" :size="18" /></span>
             <strong>{{ stats.lessons_done }}</strong>
             <span class="stat-label">leçons terminées</span>
           </div>
           <div class="stat">
-            <span class="stat-icon violet"><Icon name="practice" :size="18" /></span>
+            <span class="stat-icon violet"><AppIcon name="practice" :size="18" /></span>
             <strong>{{ stats.quizzes_taken }}</strong>
             <span class="stat-label">quiz passés</span>
           </div>
@@ -33,7 +33,7 @@
         <section class="card account" :class="{ 'is-on': account.activated }">
           <div class="card-head">
             <div class="head-with-icon">
-              <span class="mini-icon"><Icon name="shield" :size="17" /></span>
+              <span class="mini-icon"><AppIcon name="shield" :size="17" /></span>
               <h2 class="sec">Mon compte</h2>
             </div>
             <span class="chip" :class="account.activated ? '' : 'plain'">
@@ -57,10 +57,10 @@
 
             <div class="seg-ctl" role="radiogroup" aria-label="Moyen d’activation">
               <button type="button" :class="{ on: method === 'email' }" @click="method = 'email'">
-                <Icon name="mail" :size="16" /> Email
+                <AppIcon name="mail" :size="16" /> Email
               </button>
               <button type="button" :class="{ on: method === 'phone' }" @click="method = 'phone'">
-                <Icon name="phone" :size="16" /> Mobile
+                <AppIcon name="phone" :size="16" /> Mobile
               </button>
             </div>
 
@@ -88,12 +88,12 @@
               />
 
               <p class="security">
-                <Icon name="lock" :size="14" />
+                <AppIcon name="lock" :size="14" />
                 Ton mot de passe n’est jamais enregistré sur cet appareil.
               </p>
 
               <button class="cta" type="submit" :disabled="!canActivate || activating">
-                <Icon name="lock" :size="18" />
+                <AppIcon name="lock" :size="18" />
                 {{ activating ? 'Activation…' : 'Activer mon compte' }}
               </button>
             </form>
@@ -118,7 +118,7 @@
         <section class="card">
           <div class="card-head">
             <h2 class="sec">Ma série</h2>
-            <span class="chip plain"><Icon name="lock" :size="12" /> Fixée</span>
+            <span class="chip plain"><AppIcon name="lock" :size="12" /> Fixée</span>
           </div>
 
           <div v-if="currentSerie" class="serie">
@@ -126,7 +126,7 @@
               class="serie-icon"
               :style="{ background: TINT[currentSerie.tint].bg, color: TINT[currentSerie.tint].fg }"
             >
-              <Icon :name="currentSerie.icon" :size="24" />
+              <AppIcon :name="currentSerie.icon" :size="24" />
             </span>
             <div class="serie-text">
               <span class="serie-title">{{ currentSerie.label }}</span>
@@ -161,7 +161,7 @@
           <p class="note">
             Tes données sont stockées sur ton téléphone. Réinitialiser efface ton profil, ton compte et ta progression.
           </p>
-          <button class="cta danger" @click="reset"><Icon name="trash" :size="18" /> Réinitialiser l’application</button>
+          <button class="cta danger" @click="reset"><AppIcon name="trash" :size="18" /> Réinitialiser l’application</button>
         </section>
 
         <p class="version">Cap Lycée · version 1.0</p>
@@ -173,7 +173,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { IonPage, IonContent, onIonViewWillEnter, useIonRouter } from '@ionic/vue';
-import Icon from '@/components/Icon.vue';
+import AppIcon from '@/components/AppIcon.vue';
 import { GOALS, TINT } from '@/data/ui';
 import type { Account, AccountMethod, Profile, SerieItem, Stats } from '@/data/types';
 import {

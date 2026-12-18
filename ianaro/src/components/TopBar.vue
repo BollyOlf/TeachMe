@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useIonRouter } from '@ionic/vue';
-import Icon from './Icon.vue';
+import AppIcon from './AppIcon.vue';
 
 const props = defineProps<{ title?: string; fallback?: string }>();
 const router = useIonRouter();
@@ -13,7 +13,7 @@ function back() {
 
 <template>
   <header class="topbar">
-    <button class="icon-btn" aria-label="Retour" @click="back"><Icon name="arrow-left" /></button>
+    <button class="icon-btn" aria-label="Retour" @click="back"><AppIcon name="arrow-left" /></button>
     <div v-if="title" class="topbar-title">{{ title }}</div>
     <slot />
   </header>

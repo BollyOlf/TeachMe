@@ -14,14 +14,14 @@
 
         <div v-if="tab === 'quiz'">
           <button v-for="z in quizzes" :key="z.id" class="row" @click="router.navigate(`/quiz/${z.id}`, 'forward', 'push')">
-            <span class="badge" :style="{ background: TINT[z.subject_tint].bg, color: TINT[z.subject_tint].fg }"><Icon :name="z.subject_icon" /></span>
+            <span class="badge" :style="{ background: TINT[z.subject_tint].bg, color: TINT[z.subject_tint].fg }"><AppIcon :name="z.subject_icon" /></span>
             <span class="row-text">
               <span class="row-title">{{ z.subject_name }} · {{ z.title }}</span>
               <span class="meta">
                 {{ z.questions_count }} questions<template v-if="z.best_score !== null"> · Meilleur score : {{ z.best_score }}/{{ z.questions_count }}</template>
               </span>
             </span>
-            <Icon name="chevron" class="chev" />
+            <AppIcon name="chevron" class="chev" />
           </button>
           <p v-if="!quizzes.length" class="empty">Aucun quiz pour le moment.</p>
         </div>
@@ -43,7 +43,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { IonPage, IonContent, onIonViewWillEnter, useIonRouter } from '@ionic/vue';
-import Icon from '@/components/Icon.vue';
+import AppIcon from '@/components/AppIcon.vue';
 import { TINT } from '@/data/ui';
 import type { QuizItem, Tip } from '@/data/types';
 import { getProfile, listTips, quizzesForSerie } from '@/services/repo';

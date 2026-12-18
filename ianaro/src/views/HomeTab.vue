@@ -8,33 +8,33 @@
             <h1 class="title">Bonjour, {{ profile?.prenom }}</h1>
           </div>
           <div class="streak" :class="{ off: streak === 0 }" :aria-label="`Série de ${streak} jours`">
-            <Icon name="flame" :size="18" /> {{ streak }} j
+            <AppIcon name="flame" :size="18" /> {{ streak }} j
           </div>
         </header>
 
         <form class="search" role="search" @submit.prevent="search">
-          <Icon name="search" />
+          <AppIcon name="search" />
           <input v-model="q" type="search" placeholder="Rechercher une leçon ou une notion" aria-label="Rechercher une leçon" />
         </form>
 
         <button v-if="account && !account.activated" class="account-cta" type="button" @click="openProfil">
-          <span class="account-cta-icon"><Icon name="shield" :size="20" /></span>
+          <span class="account-cta-icon"><AppIcon name="shield" :size="20" /></span>
           <span class="account-cta-text">
             <strong>Active ton compte</strong>
             <span>Profite de toutes les fonctionnalités de Cap Lycée.</span>
           </span>
-          <Icon name="chevron" class="chev" />
+          <AppIcon name="chevron" class="chev" />
         </button>
 
         <section v-if="resume" class="card">
           <button class="resume-row" @click="openLesson(resume.id)">
-            <span class="badge main"><Icon :name="resume.subject_icon" /></span>
+            <span class="badge main"><AppIcon :name="resume.subject_icon" /></span>
             <span class="resume-text">
               <span class="label">{{ resume.progress > 0 ? 'REPRENDRE' : 'COMMENCER' }}</span>
               <span class="resume-title">{{ resume.title }}</span>
               <span class="meta">{{ resume.subject_name }} · Chapitre {{ resume.chapter }}</span>
             </span>
-            <span class="play"><Icon name="play" /></span>
+            <span class="play"><AppIcon name="play" /></span>
           </button>
           <div class="progress-row">
             <div class="track"><div class="fill" :style="{ width: resume.progress + '%' }"></div></div>
@@ -68,12 +68,12 @@
             <span v-if="profile?.serie_id" class="chip sky">Série {{ profile.serie_id }}</span>
           </div>
           <button v-for="s in subjects" :key="s.id" class="row" @click="openSubject(s.id)">
-            <span class="badge" :style="{ background: TINT[s.tint].bg, color: TINT[s.tint].fg }"><Icon :name="s.icon" /></span>
+            <span class="badge" :style="{ background: TINT[s.tint].bg, color: TINT[s.tint].fg }"><AppIcon :name="s.icon" /></span>
             <span class="row-text">
               <span class="row-title">{{ s.name }}</span>
               <span class="meta">{{ s.lessons_total }} leçons · {{ s.lessons_done }} terminées</span>
             </span>
-            <Icon name="chevron" class="chev" />
+            <AppIcon name="chevron" class="chev" />
           </button>
         </section>
 
@@ -91,7 +91,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { IonPage, IonContent, onIonViewWillEnter, useIonRouter } from '@ionic/vue';
-import Icon from '@/components/Icon.vue';
+import AppIcon from '@/components/AppIcon.vue';
 import { TINT } from '@/data/ui';
 import type { Account, DayStat, LessonItem, Profile, SubjectItem, Tip } from '@/data/types';
 import { getAccount, getProfile, listTips, resumeLesson, streakDays, studyWeek, subjectsForSerie, todayMinutes } from '@/services/repo';

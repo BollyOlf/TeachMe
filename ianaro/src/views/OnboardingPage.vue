@@ -14,7 +14,7 @@
               aria-label="Revenir à l’étape précédente"
               @click="prev"
             >
-              <Icon name="arrow-left" />
+              <AppIcon name="arrow-left" />
             </button>
             <div v-else class="ob-brand">
               <AppLogo :size="34" />
@@ -22,7 +22,7 @@
             </div>
 
             <div v-if="step > 0" class="ob-progress">
-              <Steps :current="step" :total="3" />
+              <OnboardingSteps :current="step" :total="3" />
               <span class="ob-count">{{ step }} / 3</span>
             </div>
             <span v-else class="ob-pill">3 étapes</span>
@@ -42,7 +42,7 @@
                   <ul class="ob-features">
                     <li v-for="f in FEATS" :key="f.title" class="ob-feature">
                       <span class="ob-feature-icon" :style="{ background: TINT[f.tint].bg, color: TINT[f.tint].fg }">
-                        <Icon :name="f.icon" :size="20" />
+                        <AppIcon :name="f.icon" :size="20" />
                       </span>
                       <span class="ob-feature-text">
                         <strong>{{ f.title }}</strong>
@@ -106,7 +106,7 @@
                       @click="serie = s.id"
                     >
                       <span class="ob-option-badge" :style="{ background: TINT[s.tint].bg, color: TINT[s.tint].fg }">
-                        <Icon :name="s.icon" :size="22" />
+                        <AppIcon :name="s.icon" :size="22" />
                       </span>
                       <span class="ob-option-text">
                         <span class="ob-option-title">{{ s.label }}</span>
@@ -115,7 +115,7 @@
                         </span>
                       </span>
                       <span class="ob-check" :class="{ on: serie === s.id }">
-                        <Icon v-if="serie === s.id" name="check" :size="15" />
+                        <AppIcon v-if="serie === s.id" name="check" :size="15" />
                       </span>
                     </button>
                   </div>
@@ -141,12 +141,12 @@
                     >
                       <span class="ob-goal-min">{{ g.min }}<small>min</small></span>
                       <span class="ob-goal-label">{{ g.label }}</span>
-                      <span class="ob-goal-check"><Icon v-if="goal === g.min" name="check" :size="13" /></span>
+                      <span class="ob-goal-check"><AppIcon v-if="goal === g.min" name="check" :size="13" /></span>
                     </button>
                   </div>
 
                   <p class="ob-summary">
-                    <Icon name="target" :size="18" />
+                    <AppIcon name="target" :size="18" />
                     <span><strong>{{ goal }} minutes</strong> par jour · environ <strong>{{ weekly }}</strong> par semaine</span>
                   </p>
                 </template>
@@ -157,9 +157,9 @@
           <footer class="ob-footer">
             <button class="ob-cta" type="button" :disabled="!canNext || saving" @click="next">
               <span>{{ saving ? 'Enregistrement…' : LABELS[step] }}</span>
-              <Icon v-if="!saving" :name="step === 3 ? 'check' : 'chevron'" :size="20" />
+              <AppIcon v-if="!saving" :name="step === 3 ? 'check' : 'chevron'" :size="20" />
             </button>
-            <p class="ob-safe"><Icon name="circle-check" :size="14" /> Ton espace reste sur cet appareil.</p>
+            <p class="ob-safe"><AppIcon name="circle-check" :size="14" /> Ton espace reste sur cet appareil.</p>
           </footer>
         </div>
       </div>
@@ -171,8 +171,8 @@
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
 import { IonPage, IonContent, useIonRouter } from '@ionic/vue';
 import AppLogo from '@/components/AppLogo.vue';
-import Icon from '@/components/Icon.vue';
-import Steps from '@/components/Steps.vue';
+import AppIcon from '@/components/AppIcon.vue';
+import OnboardingSteps from '@/components/OnboardingSteps.vue';
 import { GOALS, TINT } from '@/data/ui';
 import type { SerieItem, Tint } from '@/data/types';
 import { listSeries, updateProfile } from '@/services/repo';

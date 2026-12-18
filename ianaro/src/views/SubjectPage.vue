@@ -6,7 +6,7 @@
 
         <template v-if="subject">
           <header class="intro">
-            <span class="badge big" :style="{ background: TINT[subject.tint].bg, color: TINT[subject.tint].fg }"><Icon :name="subject.icon" :size="28" /></span>
+            <span class="badge big" :style="{ background: TINT[subject.tint].bg, color: TINT[subject.tint].fg }"><AppIcon :name="subject.icon" :size="28" /></span>
             <div>
               <h1 class="title">{{ subject.name }}</h1>
               <span class="meta">{{ subject.lessons_done }} / {{ subject.lessons_total }} leçons terminées</span>
@@ -38,7 +38,7 @@
 import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { IonPage, IonContent, onIonViewWillEnter, useIonRouter } from '@ionic/vue';
-import Icon from '@/components/Icon.vue';
+import AppIcon from '@/components/AppIcon.vue';
 import LessonRow from '@/components/LessonRow.vue';
 import TopBar from '@/components/TopBar.vue';
 import { TINT } from '@/data/ui';

@@ -1,8 +1,9 @@
 import { createRouter, createWebHistory } from '@ionic/vue-router';
 import type { RouteLocationNormalized, RouteRecordRaw } from 'vue-router';
+
 import { getProfile } from '@/services/repo';
 
-const routes: Array<RouteRecordRaw> = [
+const routes: RouteRecordRaw[] = [
   { path: '/', redirect: '/tabs/home' },
   { path: '/home', redirect: '/tabs/home' },
   { path: '/bienvenue', name: 'bienvenue', component: () => import('@/views/OnboardingPage.vue') },

@@ -8,7 +8,7 @@
         </header>
 
         <label class="search">
-          <Icon name="search" />
+          <AppIcon name="search" />
           <input v-model="search" type="search" placeholder="Rechercher une leçon" aria-label="Rechercher une leçon" />
         </label>
 
@@ -30,7 +30,7 @@
 import { computed, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import { IonPage, IonContent, onIonViewWillEnter } from '@ionic/vue';
-import Icon from '@/components/Icon.vue';
+import AppIcon from '@/components/AppIcon.vue';
 import LessonRow from '@/components/LessonRow.vue';
 import type { LessonItem, SubjectItem } from '@/data/types';
 import { getProfile, lessonsForSerie, subjectsForSerie } from '@/services/repo';

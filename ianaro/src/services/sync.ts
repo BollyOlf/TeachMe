@@ -1,5 +1,5 @@
-import { supabase } from './supabase';
 import { batch, CONTENT_TABLES, type Stmt } from './db';
+import { supabase } from './supabase';
 
 // Désactivée tant que VITE_USE_MOCK=true (contenu embarqué dans l'app).
 const REMOTE = import.meta.env.VITE_USE_MOCK === 'false';

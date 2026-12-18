@@ -1,7 +1,7 @@
 <template>
   <section class="video-tutorial">
     <div class="video-head">
-      <span class="video-icon"><Icon name="practice" :size="18" /></span>
+      <span class="video-icon"><AppIcon name="practice" :size="18" /></span>
       <div>
         <h2>{{ title }}</h2>
         <p>{{ subtitle }}</p>
@@ -20,7 +20,7 @@
 </template>
 
 <script setup lang="ts">
-import Icon from '@/components/Icon.vue';
+import AppIcon from '@/components/AppIcon.vue';
 
 withDefaults(
   defineProps<{
